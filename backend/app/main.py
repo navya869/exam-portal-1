@@ -12,8 +12,8 @@ from .security import create_token, require_admin
 from .seed import seed, current_week_key, week_label, ensure_week_questions
 
 load_dotenv()
-apply_startup_migrations()
 Base.metadata.create_all(bind=engine)
+apply_startup_migrations()
 app = FastAPI(title="Exam Portal API", version="1.0.0")
 origins = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True,

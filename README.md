@@ -38,6 +38,23 @@ npm run dev
 
 Open the URL shown by Vite (normally http://localhost:5173).
 
+## Deploy the complete app to Vercel
+
+The repository root is the Vercel project root. The root `app.py` serves the FastAPI API and the built Vite frontend from one deployment; frontend API requests use the same domain automatically.
+
+1. Create a persistent PostgreSQL database (for example, Neon) and copy its SQLAlchemy connection string.
+2. Import the repository into Vercel with the **Root Directory** set to the repository root.
+3. Add these environment variables in Vercel for Production (and Preview if needed):
+   - `DATABASE_URL`: PostgreSQL connection string (`postgresql://...`). SQLite is intentionally rejected on Vercel because serverless storage is temporary.
+   - `ADMIN_USERNAME`: your administrator username.
+   - `ADMIN_PASSWORD`: a strong, unique password.
+   - `JWT_SECRET`: a long, random secret.
+4. Deploy. The project installs the frontend packages, builds Vite, creates the database tables, and seeds the sample exams on startup.
+
+The sample catalogue contains 20 questions for each free and paid exam. Paid exam question sets rotate weekly. Existing local runs still use SQLite; production must use PostgreSQL so purchases, attempts, and results persist between serverless invocations.
+
+If the API is hosted separately instead, set the Vercel build environment variable `VITE_API_URL` to that backend's public base URL and configure its `FRONTEND_ORIGIN` to your Vercel domain, then redeploy.
+
 ## Demo access
 - Students do not need to log in.
 - Sample free and paid exams are seeded automatically.
